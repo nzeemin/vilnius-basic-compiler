@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 COLOR 7%,1%,1%
 20 WIDTH 80%
 30 SCREEN 2%
@@ -36,7 +36,7 @@
 340 GOTO 100
 350 GOTO 100
 360 RETURN
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 WARNING: at 2:4 line 20 - WIDTH statement is ignored
 WARNING: at 3:4 line 30 - SCREEN statement is ignored
 WARNING: The following statements/functions have not yet been implemented:

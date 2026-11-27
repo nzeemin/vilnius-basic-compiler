@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' A constant is a 16-bit Integer in every notation, so the values
 ' above 32767 are negative. Assignment hides it: the word gets truncated

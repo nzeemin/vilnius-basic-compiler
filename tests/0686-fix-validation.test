@@ -1,11 +1,11 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A = FIX(1.1)
 100 A = FIX()
 110 A = FIX("AAA")
 120 A = FIX(B$)
 130 A = FIX("A"+"B")
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 in expression - Expression should not be empty.
 ERROR in line 110 at 3:13 - Expression should be of type Integer or Single.
 ERROR in line 120 at 4:13 - Expression should be of type Integer or Single.

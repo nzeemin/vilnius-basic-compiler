@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 ' OUT with Single arguments. The mask, address and code must each be an
 ' Integer in R0/R1/R2, so a Single is converted (FTOI), stack balanced.
 ' Const folds, so these use variables and expressions. Args are nonzero to
@@ -15,8 +15,7 @@
 60 OUT F, G, 1%
 ' Single mask and address, const code 0 (BIC)
 70 OUT F, G, 0%
-----------------------------------------------------------------------
-----------------------------------------------------------------------
+=== MAC EXPECTED ======================================================
 START:
 ; Инициализация программы
 	MTPS	#340			; disable interrupts

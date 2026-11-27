@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A = LOG(1)
 100 A = LOG()
 110 A = LOG("AAA")
@@ -10,7 +10,7 @@
 160 A = LOG(-1.5)
 170 A = LOG(2-3)
 180 A = LOG(-B%)
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 in expression - Expression should not be empty.
 ERROR in line 110 at 3:13 - Expression should be of type Integer or Single.
 ERROR in line 120 at 4:13 - Expression should be of type Integer or Single.

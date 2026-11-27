@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 140 LINE (A$,10)-(40,30)
 142 LINE (20,B$)-(40,30)
 144 LINE (20,10)-(C$,30)
@@ -10,7 +10,7 @@
 154 LINE -(A$,30)
 156 LINE -(40,B$)
 158 LINE -(40,30), "A"
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 140 at 1:11 - Expression should be of type Integer or Single.
 ERROR in line 142 at 2:14 - Expression should be of type Integer or Single.
 ERROR in line 144 at 3:19 - Expression should be of type Integer or Single.

@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 20 B% = 5
 30 C% = -5
@@ -38,7 +38,7 @@
 ' A Single expression as the argument warns, same as a Single variable
 170 A% = CSNG(F + 1) = 3.5
 175 PRINT "-1", A%
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 WARNING: at 22:10 line 110 - CSNG function call has no effect, value already has Single type.
 WARNING: at 24:9 line 120 - CSNG function call has no effect, value already has Single type.
 WARNING: at 37:10 line 170 - CSNG function call has no effect, value already has Single type.

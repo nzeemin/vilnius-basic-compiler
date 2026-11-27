@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 ' Every case the compiler reduces to something simpler, with its warning.
 ' B% is Integer, G is Single: the reduced cases still convert Single to Integer.
 10 CLS
@@ -78,7 +78,7 @@
 425 PRINT "12", A%
 430 A% = G IMP 0
 435 PRINT "-13", A%
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 WARNING: at 7:12 line 100 - AND operation with 0 reduced to 0; consider to remove the useless AND
 WARNING: at 9:13 line 110 - AND operation with 0 reduced to 0; consider to remove the useless AND
 WARNING: at 11:13 line 120 - AND operation with -1 reduced to no operation; consider to remove the useless AND

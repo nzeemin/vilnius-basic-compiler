@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 20 B% = 5
 30 C% = -5
@@ -65,7 +65,7 @@
 ' sign, without it the expression would become Single
 320 A% = CINT(B% + 1%)
 325 PRINT "6", A%
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 WARNING: at 42:10 line 220 - CINT function call has no effect, value already has Integer type.
 WARNING: at 46:10 line 240 - CINT function call has no effect, value already has Integer type.
 WARNING: at 54:10 line 280 - CINT function call has no effect, value already has Integer type.

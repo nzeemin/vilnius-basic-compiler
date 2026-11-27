@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' READ auto-coerces between Integer and Single: an Integer DATA element
 ' read into a Single variable goes through ITOF, and a Single DATA element

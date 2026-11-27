@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 200 PAINT (A$,100)
 202 PAINT (200,B$)
 204 PAINT (200,100), -1
@@ -8,7 +8,7 @@
 210 PAINT (200,100), , -1
 212 PAINT (200,100), , 9
 214 PAINT (200,100), , A$
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 200 at 1:12 - Expression should be of type Integer or Single.
 ERROR in line 202 at 2:16 - Expression should be of type Integer or Single.
 ERROR in line 204 - Parameter value (-1) is out of range 0..8.

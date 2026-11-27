@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' Integer exponent goes through the FPWI runtime (square-and-multiply). The
 ' base is in a variable so the expression is not folded and really calls FPWI;

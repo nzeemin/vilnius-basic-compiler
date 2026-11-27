@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' The properties of the RND sequence, see 5.1.13. The values themselves are
 ' not known here, so every check compares the results of RND with each other;

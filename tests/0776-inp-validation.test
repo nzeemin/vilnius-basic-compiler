@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A% = INP(1,2)
 100 A% = INP("AAA",2)
 110 A% = INP(1,"AAA")
@@ -8,7 +8,7 @@
 140 A% = INP("A"+"B",2)
 150 A% = INP(,2)
 160 A% = INP(1,)
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 at 2:14 - Expression should be of type Integer or Single.
 ERROR in line 110 at 3:16 - Expression should be of type Integer or Single.
 ERROR in line 120 at 4:14 - Expression should be of type Integer or Single.

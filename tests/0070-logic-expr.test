@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 ' Expressions mixing several operations
 'NOTE: Every logic operation has its own test:
 '      0072-logic-not, 0073-logic-and, 0074-logic-or,

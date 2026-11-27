@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A$ = BIN$(5)
 100 A$ = BIN$()
 110 A$ = BIN$("A")
@@ -10,7 +10,7 @@
 160 A$ = BIN$(32767)
 170 A$ = BIN$(-32768)
 180 A$ = BIN$(B%)
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 in expression - Expression should not be empty.
 ERROR in line 110 at 3:15 - Expression should be of type Integer or Single.
 ERROR in line 120 at 4:15 - Expression should be of type Integer or Single.

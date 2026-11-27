@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A = VAL("123")
 100 A = VAL()
 110 A = VAL(1)
@@ -8,7 +8,7 @@
 140 A = VAL("")
 150 A = VAL(B$)
 160 A = VAL("1"+"2")
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 in expression - Expression should not be empty.
 ERROR in line 110 at 3:13 - Expression should be of type String.
 ERROR in line 120 at 4:13 - Expression should be of type String.

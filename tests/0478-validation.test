@@ -1,11 +1,11 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLEAR "A"
 95 KEY "A", "B"
 96 KEY 1, 2
 97 KEY 11, "AAA"
 100 NEXT
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 10 at 1:10 - Expression should be of type Integer or Single.
 ERROR in line 95 at 2:8 - Expression should be of type Integer or Single.
 ERROR in line 96 at 3:11 - Expression should be of type String.

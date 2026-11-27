@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 ' LOCATE col,row with Single arguments. A Single must be converted (FTOI) to
 ' an Integer position, keeping the stack balanced. Both arguments are present,
 ' so this uses WRAT only and does not need the cursor readback. Const folds,
@@ -15,8 +15,7 @@
 60 LOCATE 6%, G
 ' Single expressions as the position
 70 LOCATE F + H, G + H
-----------------------------------------------------------------------
-----------------------------------------------------------------------
+=== MAC EXPECTED ======================================================
 START:
 ; Инициализация программы
 	MTPS	#340			; disable interrupts

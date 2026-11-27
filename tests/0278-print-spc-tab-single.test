@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 ' PRINT TAB(n) and SPC(n) with Single arguments. The position/count must be an
 ' Integer in R0, so a Single is converted (FTOI) and the stack kept balanced.
 ' These use variables, expressions and const Singles.
@@ -17,8 +17,7 @@
 70 ? SPC(F + G)"X"
 ' SPC with a const Single
 80 ? SPC(2.0)"X"
-----------------------------------------------------------------------
-----------------------------------------------------------------------
+=== MAC EXPECTED ======================================================
 START:
 ; Инициализация программы
 	MTPS	#340			; disable interrupts

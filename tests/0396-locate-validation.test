@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 66 LOCATE "A"
 67 LOCATE A$
 68 LOCATE -1
@@ -8,7 +8,7 @@
 71 LOCATE ,256
 72 LOCATE ,, "A"
 73 LOCATE ,, A$
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 66 at 1:11 - Expression should be of type Integer or Single.
 ERROR in line 67 at 2:11 - Expression should be of type Integer or Single.
 ERROR in line 68 - Parameter value (-1) is out of range 0..255.

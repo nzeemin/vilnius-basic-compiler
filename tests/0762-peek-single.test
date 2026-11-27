@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' PEEK with a Single address must read the same location as the Integer
 ' address, so each line compares the two and prints -1 when they match.

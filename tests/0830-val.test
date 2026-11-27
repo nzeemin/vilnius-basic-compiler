@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' VAL converts a string to a number, see 6.4.6. The result is always Single.
 ' VAL reads the leading numeric prefix of the string: VAL("23A12") is 23 and

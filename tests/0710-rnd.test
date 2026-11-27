@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' The values of RND taken from the real BASIC Vilnius. They are the same on
 ' every run, so they can be compared with the constants below.

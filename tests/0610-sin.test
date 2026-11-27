@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' SIN gives the sine of the argument in radians, see 5.1.3. The result is
 ' always Single and lies between -1 and 1. The constant is folded by the

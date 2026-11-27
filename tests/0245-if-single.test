@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' A Single value under IF is true when it is nonzero and false when it is
 ' zero, see 2.3.6. Each line sets A% in the branch taken and prints the

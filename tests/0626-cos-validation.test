@@ -1,11 +1,11 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A = COS(1)
 100 A = COS()
 110 A = COS("AAA")
 120 A = COS(B$)
 130 A = COS("A"+"B")
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 in expression - Expression should not be empty.
 ERROR in line 110 at 3:13 - Expression should be of type Integer or Single.
 ERROR in line 120 at 4:13 - Expression should be of type Integer or Single.

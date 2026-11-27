@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 180 CIRCLE (A$,100), 50
 182 CIRCLE (200,B$), 50
 184 CIRCLE (200,100), C$
@@ -9,7 +9,7 @@
 189 CIRCLE (200,100), 50, , A$
 190 CIRCLE (200,100), 50, , , A$
 192 CIRCLE (200,100), 50, , , , A$
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 180 at 1:13 - Expression should be of type Integer or Single.
 ERROR in line 182 at 2:17 - Expression should be of type Integer or Single.
 ERROR in line 184 at 3:23 - Expression should be of type Integer or Single.

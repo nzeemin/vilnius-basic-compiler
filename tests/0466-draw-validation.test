@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 DRAW "ABC"
 20 DRAW A$
 100 DRAW 1%
@@ -8,7 +8,7 @@
 130 DRAW A
 140 DRAW 1.5
 150 DRAW 1%+2%
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 at 3:10 - Expression should be of type String.
 ERROR in line 110 at 4:10 - Expression should be of type String.
 ERROR in line 120 at 5:10 - Expression should be of type String.

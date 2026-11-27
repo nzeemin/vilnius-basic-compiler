@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' LOG gives the natural logarithm of the argument, see 5.1.7. The result is
 ' always Single. The constant is folded by the compiler, the variable goes

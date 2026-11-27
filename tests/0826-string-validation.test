@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A$ = STRING$(5,"*")
 100 A$ = STRING$(,"*")
 110 A$ = STRING$("A","*")
@@ -13,7 +13,7 @@
 190 A$ = STRING$(255,"*")
 200 A$ = STRING$(5,255)
 210 A$ = STRING$(B%,C$)
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 in expression - Expression should not be empty.
 ERROR in line 110 at 3:18 - Expression should be of type Integer or Single.
 ERROR in line 120 at 4:18 - Expression should be of type Integer or Single.

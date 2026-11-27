@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 IF 1% THEN 5
 15 IF 1% THEN GOTO 5
 20 IF 1% THEN BEEP ELSE 5
@@ -10,7 +10,7 @@
 70 IF 1% THEN BEEP ELSE NEXT
 80 IF 1% THEN DATA 1,2,3
 90 IF 1% THEN BEEP ELSE DATA 1,2,3
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 10 - Invalid line number 5.
 ERROR in line 15 - Invalid line number 5.
 ERROR in line 20 - Invalid line number 5.

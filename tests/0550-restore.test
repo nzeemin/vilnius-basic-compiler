@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' RESTORE resets the DATA pointer, see 5.4.3. Every line below prints the
 ' expected value(s), the value(s) actually read, and -1 if they match.

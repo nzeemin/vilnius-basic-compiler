@@ -1,11 +1,11 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 IF 0% THEN 20
 20 IF 1% THEN 10'comment
 30 IF 1% THEN 10 ' comment
 50 IF 1 THEN 65535
 65535 END
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 WARNING: at 1:4 line 10 - Constant condition under IF.
 WARNING: at 2:4 line 20 - Constant condition under IF.
 WARNING: at 3:4 line 30 - Constant condition under IF.

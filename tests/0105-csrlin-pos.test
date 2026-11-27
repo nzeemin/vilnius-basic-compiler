@@ -1,17 +1,17 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 100 Y%=CSRLIN
 105 Y%=CSRLIN(X%)
 110 Y%=CSRLIN(X%-5)
 200 X%=POS
 205 X%=POS(Y%)
 210 X%=POS(Y%+2)
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 WARNING: at 2:8 line 105 - CSRLIN argument calculated but value not used; consider to remove the argument
 WARNING: at 3:8 line 110 - CSRLIN argument calculated but value not used; consider to remove the argument
 WARNING: at 5:8 line 205 - POS argument calculated but value not used; consider to remove the argument
 WARNING: at 6:8 line 210 - POS argument calculated but value not used; consider to remove the argument
-----------------------------------------------------------------------
+=== MAC EXPECTED ======================================================
 START:
 ; йОЙГЙБМЙЪБГЙС РТПЗТБННЩ
 	MTPS	#340			; disable interrupts

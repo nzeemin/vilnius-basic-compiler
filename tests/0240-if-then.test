@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 IF 0% THEN PRINT
 20 IF 1% THEN GOTO 10
 30 IF A% THEN PRINT A% ELSE PRINT B%
@@ -9,6 +9,6 @@
 80 IF A% THEN IF B% THEN ? B% ELSE ? A%
 100 IF I% GOTO 10 ELSE PRINT A;" AND ";B
 65535 IF C THEN C = C ELSE C = C
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 WARNING: at 1:4 line 10 - Constant condition under IF.
 WARNING: at 2:4 line 20 - Constant condition under IF.

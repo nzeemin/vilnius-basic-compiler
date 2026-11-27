@@ -1,11 +1,11 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A = CINT(1.1)
 100 A = CINT()
 110 A = CINT("AAA")
 120 A = CINT(B$)
 130 A = CINT("A"+"B")
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 in expression - Expression should not be empty.
 ERROR in line 110 at 3:14 - Expression should be of type Integer or Single.
 ERROR in line 120 at 4:14 - Expression should be of type Integer or Single.

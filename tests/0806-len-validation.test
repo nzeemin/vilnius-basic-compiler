@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A% = LEN("ABC")
 100 A% = LEN()
 110 A% = LEN(1)
@@ -7,7 +7,7 @@
 130 A% = LEN(1+2)
 140 A% = LEN("")
 150 A% = LEN(B$)
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 in expression - Expression should not be empty.
 ERROR in line 110 at 3:14 - Expression should be of type String.
 ERROR in line 120 at 4:14 - Expression should be of type String.

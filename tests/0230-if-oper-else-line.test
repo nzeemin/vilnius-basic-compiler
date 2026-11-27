@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 5 DATA 0
 10 A = 0
 11 IF 0 THEN A = 0 ELSE 11
@@ -49,7 +49,7 @@
 231 IF 0 THEN DRAW A$ ELSE 231
 240 BEEP
 241 IF 0 THEN BEEP ELSE 241
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 WARNING: at 3:4 line 11 - Constant condition under IF.
 WARNING: at 5:4 line 21 - Constant condition under IF.
 WARNING: at 7:4 line 31 - Constant condition under IF.

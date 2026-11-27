@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 PSET (10, 20), 1
 100 PSET ("A", 20), 1
 110 PSET (10, "A"), 1
@@ -10,7 +10,7 @@
 160 PSET (10, 20), 0
 170 PSET (10, 20), 8
 180 PSET (B%, C%), D%
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 at 2:11 - Expression should be of type Integer or Single.
 ERROR in line 110 at 3:15 - Expression should be of type Integer or Single.
 ERROR in line 120 at 4:20 - Expression should be of type Integer or Single.

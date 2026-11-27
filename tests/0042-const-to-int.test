@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' Assignment to an Integer variable drops the fractional part, see 2.3.6 and CINT.
 ' The value is calculated at run time here, and folded by the compiler below,

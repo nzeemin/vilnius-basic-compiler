@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A% = POINT(10,20)
 100 A% = POINT(,20)
 110 A% = POINT(10,)
@@ -10,7 +10,7 @@
 160 A% = POINT("A"+"B",20)
 170 A% = POINT(B%,C%)
 180 A% = POINT(1.5,2.5)
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 in expression - Expression should not be empty.
 ERROR in line 110 in expression - Expression should not be empty.
 ERROR in line 120 at 4:16 - Expression should be of type Integer or Single.

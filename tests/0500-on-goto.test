@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' ON GOTO: the value 1..N gives a jump to the N-th line number of the list;
 ' zero, a value past the end of the list and a negative value all fall through

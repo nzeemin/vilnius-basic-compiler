@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' ATN gives the arctangent of the argument in radians, see 5.1.5. The result
 ' is always Single and lies between -PI/2 and PI/2. The constant is folded by

@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A = 0
 11 IF B% THEN 21 ELSE A = 0
 20 GOTO 20
@@ -24,7 +24,7 @@ A = 0
 110 INPUT A
 111 IF 1 THEN 111 ELSE INPUT A
 112 IF 0 THEN 111 ELSE INPUT A
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 WARNING: at 20:5 line 101 - Constant condition under IF.
 WARNING: at 21:5 line 102 - Constant condition under IF.
 WARNING: at 23:5 line 111 - Constant condition under IF.

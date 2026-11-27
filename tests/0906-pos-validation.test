@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 A% = POS
 100 A% = POS()
 110 A% = POS("A")
@@ -7,7 +7,7 @@
 130 A% = POS("A"+"B")
 140 A% = POS(B%)
 150 A% = POS(1.5)
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 in expression - Expression should not be empty.
 ERROR in line 110 at 3:14 - Expression should be of type Integer or Single.
 ERROR in line 120 at 4:14 - Expression should be of type Integer or Single.

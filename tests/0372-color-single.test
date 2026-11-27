@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 ' COLOR with Single arguments. A Single is not an Integer, so the compiler
 ' must convert it (FTOI) and leave the value in the register, keeping the
 ' stack balanced. A const folds, so these use variables and expressions.
@@ -18,8 +18,7 @@
 80 COLOR , G
 ' border Single, foreground and background empty
 90 COLOR , , H
-----------------------------------------------------------------------
-----------------------------------------------------------------------
+=== MAC EXPECTED ======================================================
 START:
 ; Инициализация программы
 	MTPS	#340			; disable interrupts

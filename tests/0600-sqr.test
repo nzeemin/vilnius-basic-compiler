@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' SQR gives the square root of the argument, see 5.1.2. The result is always
 ' Single, and the argument may not be negative. The constant is folded by the

@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' ON..GOSUB / ON..GOTO with a Single selector. The value selects the branch
 ' (1-based); a zero or out-of-range value calls nothing. Each block sets A% in

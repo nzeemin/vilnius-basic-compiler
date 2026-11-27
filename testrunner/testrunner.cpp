@@ -258,6 +258,116 @@ void process_test_run(const string& workingdir, const string& modulename, const 
 }
 #endif
 
+struct TestCase
+{
+    string options;                 // Compiler command line options: header OPTIONS = ...
+    std::vector<string> source;     // BASIC program lines: section SOURCE
+    std::vector<string> expected;   // Expected compiler output lines, non-empty: section OUTPUT
+    std::vector<string> etalon;     // Etalon .MAC lines, stripped: section MAC EXPECTED
+};
+
+static string trim(const string& text)
+{
+    size_t first = text.find_first_not_of(" \t");
+    if (first == string::npos)
+        return "";
+    size_t last = text.find_last_not_of(" \t\r");
+    return text.substr(first, last - first + 1);
+}
+
+// Section name from the line "=== NAME ====...": the rest of the line after the name is ignored
+static string get_section_name(const string& line)
+{
+    string name = line.substr(4);
+    size_t pos = name.find(" =");
+    if (pos != string::npos)
+        name.erase(pos);
+    while (!name.empty() && (name.back() == '=' || name.back() == ' '))
+        name.pop_back();
+    return name;
+}
+
+// Test file format: a header of "KEY = VALUE" lines, then named sections. A section starts
+// with a line "=== NAME"; the rest of the line after the name is ignored.
+// Header keys: OPTIONS. Sections: SOURCE (required), OUTPUT, MAC EXPECTED.
+// Unknown key, unknown or repeated section is an error. Returns an error message, empty if fine.
+static string parse_test_file(const string& path, TestCase& test)
+{
+    std::ifstream file(path);
+    if (!file)
+        return "cannot read the test file";
+
+    enum { InHeader, InSource, InOutput, InMac } section = InHeader;
+    bool hassource = false, hasoutput = false, hasmac = false;
+    string line;
+    while (getlinecr(file, line))
+    {
+        if (line.compare(0, 4, "=== ") == 0)
+        {
+            string name = get_section_name(line);
+            bool* seen = nullptr;
+            if (name == "SOURCE")
+            {
+                section = InSource;  seen = &hassource;
+            }
+            else if (name == "OUTPUT")
+            {
+                section = InOutput;  seen = &hasoutput;
+            }
+            else if (name == "MAC EXPECTED")
+            {
+                section = InMac;  seen = &hasmac;
+            }
+            else
+                return "unknown section " + name;
+            if (*seen)
+                return "section " + name + " is repeated";
+            *seen = true;
+            continue;
+        }
+        switch (section)
+        {
+        case InHeader:
+            {
+                if (trim(line).empty())
+                    break;
+                size_t equal = line.find('=');
+                if (equal == string::npos)
+                    return "header line without '=': " + line;
+                string key = trim(line.substr(0, equal));
+                string value = trim(line.substr(equal + 1));
+                if (key == "OPTIONS")
+                    test.options = value;
+                else
+                    return "unknown header key " + key;
+            }
+            break;
+        case InSource:
+            test.source.push_back(line);
+            break;
+        case InOutput:
+            if (!line.empty())
+                test.expected.push_back(line);
+            break;
+        case InMac:
+            {
+                if (line.empty() || line[0] == ';')  // skip all empty lines and comment lines
+                    break;
+                size_t commentpos = line.find(";");
+                if (commentpos != string::npos)  // remove end-of-line comment
+                    line.erase(commentpos);
+                while (line.size() > 0 && (line.back() == ' ' || line.back() == '\t'))  // trim end
+                    line.pop_back();
+                test.etalon.push_back(line);
+            }
+            break;
+        }
+    }
+    if (!hassource)
+        return "no SOURCE section";
+    return "";
+}
+
 void process_test(const string& testfilename)
 {
     size_t dotpos = testfilename.find_last_of('.');
@@ -281,58 +391,39 @@ void process_test(const string& testfilename)
     string outfilename = testname + ".out";
     remove_file_if_exists(testdirpath, outfilename);
 
-    // parse and split the test file
-    string line;
+    // parse the test file
+    TestCase test;
     string testfilepath = string(TESTS_SUB_DIR) + PATH_SEPARATOR + testfilename;
-    std::ifstream fs(testfilepath);
-    //TODO: check for error
-    getlinecr(fs, line);  // read compiler command line parameters line
-    string compilerparams(line);
-    getlinecr(fs, line);  // skip one line after the parameters
+    string parseerror = parse_test_file(testfilepath, test);
+    if (!parseerror.empty())
+    {
+        SetTextAttribute(TEXTATTRIBUTES_BAD);
+        std::cout << "  FAILED: " << parseerror << std::endl;
+        SetTextAttribute(TEXTATTRIBUTES_NORMAL);
+        g_failedtests++;
+        return;
+    }
+    string compilerparams(test.options);
+    const std::vector<string>& errorlines = test.expected;
+    const std::vector<string>& macetalontext = test.etalon;
+    bool outhasanyerrors = false;
+    for (const string& errorline : errorlines)
+    {
+        if (errorline.find("ERROR") == 0)
+            outhasanyerrors = true;
+    }
+
     // Copy the BASIC program lines
     string basicfilepath = testdirpath + PATH_SEPARATOR + testname + ".ASC";
     std::ofstream ofs(basicfilepath);
     //TODO: check for error
-    while (getlinecr(fs, line))
+    for (const string& sourceline : test.source)
     {
-        if (!line.empty() && line[0] == '-')
-            break;
-        ofs.write(line.data(), line.size());
+        ofs.write(sourceline.data(), sourceline.size());
         ofs.put('\n');
     }
     ofs.flush();
     ofs.close();
-    // next section of the test file is expected errors/warnings
-    bool outhasanyerrors = false;
-    std::vector<string> errorlines;
-    while (getlinecr(fs, line))
-    {
-        if (!line.empty() && line[0] == '-')
-            break;
-        if (!line.empty())
-        {
-            errorlines.push_back(line);
-            if (line.find("ERROR") == 0)
-                outhasanyerrors = true;
-        }
-    }
-    // next section is optional, it is etalon program text for MACRO
-    std::vector<string> macetalontext;
-    if (!line.empty() && line[0] == '-')
-    {
-        while (getlinecr(fs, line))
-        {
-            if (line.empty() || line[0] == ';')  // skipp all empty lines and comment lines
-                continue;
-            size_t commentpos = line.find(";");
-            if (commentpos != string::npos)  // remove end-of-line comment
-                line.erase(commentpos);
-            while (line.size() > 0 && (line.back() == ' ' || line.back() == '\t'))  // trim end
-                line.pop_back();
-            macetalontext.push_back(line);
-        }
-    }
-    fs.close();
 
     // save etalon .MAC file if we have one
     if (macetalontext.size() > 0)
@@ -345,6 +436,8 @@ void process_test(const string& testfilename)
         }
         ofsetalon.close();
     }
+
+    string line;
 
     // run the compiler
     string compilerpath(COMPILER_PATH);

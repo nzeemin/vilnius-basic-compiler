@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 PRESET (10, 20), 1
 100 PRESET ("A", 20), 1
 110 PRESET (10, "A"), 1
@@ -10,7 +10,7 @@
 160 PRESET (10, 20), 0
 170 PRESET (10, 20), 8
 180 PRESET (B%, C%), D%
-----------------------------------------------------------------------
+=== OUTPUT ============================================================
 ERROR in line 100 at 2:13 - Expression should be of type Integer or Single.
 ERROR in line 110 at 3:17 - Expression should be of type Integer or Single.
 ERROR in line 120 at 4:22 - Expression should be of type Integer or Single.

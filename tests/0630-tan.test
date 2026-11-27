@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 10 CLS
 ' TAN gives the tangent of the argument in radians, see 5.1.4. The result is
 ' always Single. The constant is folded by the compiler, the variable goes

@@ -1,5 +1,5 @@
--q
-----------------------------------------------------------------------
+OPTIONS = -q
+=== SOURCE ============================================================
 ' PRINT AT(col,row) with Single arguments. A Single must be converted (FTOI)
 ' to an Integer position, keeping the stack balanced. Const folds, so these
 ' use variables and expressions. Both arguments are always present, so this
@@ -15,8 +15,7 @@
 60 ? AT(6%, G)"X";
 ' Single expressions as the position
 70 ? AT(F + H, G + H)"X";
-----------------------------------------------------------------------
-----------------------------------------------------------------------
+=== MAC EXPECTED ======================================================
 START:
 ; Инициализация программы
 	MTPS	#340			; disable interrupts
